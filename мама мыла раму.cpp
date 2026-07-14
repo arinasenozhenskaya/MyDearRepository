@@ -8,33 +8,33 @@ std::string normalizeText(const std::string& input) {
     bool space = false;
 
     for (unsigned char ch : input) {
-        // Приведение к нижнему регистру с учетом кириллицы
+        
+
         char lowerCh = ch;
         if (ch >= 'А' && ch <= 'Я') lowerCh = ch - 'А' + 'а';
         else if (ch >= 'A' && ch <= 'Z') lowerCh = ch - 'A' + 'a';
         else if (ch == 'Ё') lowerCh = 'ё';
         else lowerCh = std::tolower(ch);
 
-        // Проверка на знаки препинания
+        
         if (lowerCh == '.' || lowerCh == ',' || lowerCh == '!' ||
             lowerCh == '?' || lowerCh == ':' || lowerCh == ';') {
 
-            // Удаляем пробел перед знаком, если он есть
             while (!res.empty() && res.back() == ' ')
                 res.pop_back();
 
             res += lowerCh;
-            res += ' '; // Всегда ставим пробел после знака
+            res += ' '; 
             space = false;
         }
         else if (lowerCh == ' ' || lowerCh == '\t' || lowerCh == '\n' || lowerCh == '\r') {
-            // Если текущий символ - пробел, запоминаем, что нужно поставить пробел
+        
             if (!res.empty()) {
                 space = true;
             }
         }
         else {
-            // Если это буква или цифра
+            
             if (space) {
                 res += ' ';
                 space = false;
@@ -43,7 +43,7 @@ std::string normalizeText(const std::string& input) {
         }
     }
 
-    // Удаляем лишний пробел в конце, если он есть
+    
     while (!res.empty() && res.back() == ' ')
         res.pop_back();
 
